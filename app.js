@@ -132,6 +132,17 @@ const portfolioData = {
     { "name": "AWS Certified Solutions Architect - Associate", "status": "Preparing / In Progress", "date": "Expected 2026", "institution": "Amazon Web Services" },
     { "name": "Linux Unhatched", "institution": "Cisco Networking Academy", "date": "2025" },
     { "name": "Cisco Networking Academy Fundamentals", "institution": "Cisco", "date": "2025" }
+  ],
+
+  /* ---------- CREDLY VERIFIED BADGES (embedded widgets) ----------
+     Add one entry per Credly badge. `id` is the data-share-badge-id from
+     the Credly embed snippet; `url` is the public badge page. */
+  "credlyBadges": [
+    {
+      "id": "7e79f964-c35e-40ae-83da-999982fb9c34",
+      "title": "AWS Academy Graduate - Cloud Security Builder - Training Badge",
+      "url": "https://www.credly.com/badges/7e79f964-c35e-40ae-83da-999982fb9c34/public_url"
+    }
   ]
 };
 
@@ -748,13 +759,54 @@ function renderCerts() {
       </div>`;
   }).join('');
 
+  // Credly verified badge links (public URL only, no embedded widget).
+  const badges = (portfolioData.credlyBadges || []).map(b => `
+    <a class="credly-badge reveal" href="${escapeHtml(b.url)}" target="_blank" rel="noopener" data-credly-badge="${escapeHtml(b.id)}">
+      <div class="credly-badge-embed" aria-hidden="true">
+        <span class="credly-badge-icon">🏅</span>
+      </div>
+      <div class="credly-badge-caption">
+        <span class="credly-badge-title">${escapeHtml(b.title || 'Verified Achievement')}</span>
+        <span class="credly-badge-link">Open public badge ${SVG.arrow}</span>
+      </div>
+    </a>`).join('');
+
+  const credlyShowcase = badges ? `
+    <div class="credly-showcase reveal mt-12">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="h-px w-8 bg-accent/60"></span>
+        <span class="font-mono text-xs tracking-[0.25em] uppercase text-accent-400">// verified_badges</span>
+      </div>
+      <div class="credly-badge-grid">${badges}</div>
+    </div>` : '';
+
   return `
     <section class="pt-28 md:pt-32 pb-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         ${sectionHeading('// certifications', 'Certifications Tracker', 'Active learning tracks and completed credentials.')}
         <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">${cards}</div>
+        ${credlyShowcase}
       </div>
     </section>`;
+}
+
+/* ---------- Credly embed loader (SPA-safe) ----------
+   Credly's embed.js scans the DOM once on first load. Because this is a
+   hash-routed SPA that rebuilds innerHTML per route, the freshly inserted
+   badge containers are unknown to the original script. We re-inject a fresh
+   <script> tag each time the Certs route mounts so Credly re-scans and
+   renders the badge iframes. */
+function initCredlyEmbed() {
+  const container = document.querySelector('[data-credly-badge]');
+  if (!container) return;
+  const existing = document.getElementById('credlyEmbedJS');
+  if (existing) existing.remove();
+  const s = document.createElement('script');
+  s.id = 'credlyEmbedJS';
+  s.type = 'text/javascript';
+  s.async = true;
+  s.src = 'https://cdn.credly.com/assets/utilities/embed.js';
+  document.body.appendChild(s);
 }
 
 /* =====================================================================
@@ -812,6 +864,9 @@ function bindPageEvents(hash) {
         renderRoute('#/skills');
       });
     });
+  }
+  if (hash === '#/certs') {
+    initCredlyEmbed();
   }
   if (hash === '#/contact') {
     $('#downloadCv')?.addEventListener('click', downloadCvAsText);

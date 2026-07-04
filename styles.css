@@ -368,3 +368,132 @@ body {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
+
+/* ===================================================================
+   Credly verified badges — centered, responsive, hover scale
+   (rendered inside the Certifications section)
+   =================================================================== */
+
+/* The showcase wrapper centers the whole grid horizontally. */
+.credly-showcase {
+  width: 100%;
+}
+
+/* Responsive grid: single column on mobile, auto-fit rows on larger
+   screens. Each badge cell is centered within its track. */
+.credly-badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+/* Each badge is a card: centered content, framed in the cyberpunk style. */
+.credly-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(100%, 180px);
+  max-width: 180px;
+  margin: 0 auto;
+  padding: 1.1rem 0.9rem 1rem;
+  text-align: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(43, 52, 65, 0.6);
+  background: rgba(15, 20, 28, 0.6);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+/* Badge preview card with a simple, stable visual treatment. */
+.credly-badge .credly-badge-embed {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 150 / 270;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 20, 28, 0.92));
+  color: #6ee7b7;
+}
+.credly-badge .credly-badge-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Caption: title + verify link stacked neatly. */
+.credly-badge-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.credly-badge-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.credly-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.credly-badge-link:hover {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #ecfdf5;
+}
+.credly-badge-link svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* Hover interaction: subtle lift + emerald glow + scale the inner badge. */
+.credly-badge:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18),
+    0 8px 40px -12px rgba(16, 185, 129, 0.35);
+}
+.credly-badge:hover .credly-badge-embed {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* On touch/mobile: keep gap tighter so multiple badges breathe.
+   Badge keeps its native 150x270 iframe size for consistency. */
+@media (max-width: 640px) {
+  .credly-badge-grid {
+    gap: 1.25rem;
+  }
+}
+
+/* Respect reduced-motion preferences: disable hover transforms. */
+@media (prefers-reduced-motion: reduce) {
+  .credly-badge,
+  .credly-badge .credly-badge-embed {
+    transition: none;
+  }
+  .credly-badge:hover {
+    transform: none;
+  }
+  .credly-badge:hover .credly-badge-embed {
+    transform: none;
+  }
+}
