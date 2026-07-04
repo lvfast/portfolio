@@ -1,0 +1,370 @@
+/* =====================================================================
+   PORTFOLIO — Custom Styles
+   Cyberpunk / Terminal aesthetic · Emerald accent on dark slate canvas
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+html, body {
+  background-color: #070a0f;
+}
+body {
+  color: #cbd5e1;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- Ambient textures ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.bg-scanline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px);
+  pointer-events: none;
+}
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Page transition ---------- */
+.page-enter {
+  animation: pageEnter .45s ease both;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Terminal ---------- */
+.term-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term-caret {
+  display: inline-block;
+  width: .55rem;
+  height: 1.05rem;
+  background: #10B981;
+  margin-left: 2px;
+  vertical-align: -2px;
+}
+
+/* ---------- Progress stripes (cert in-progress) ---------- */
+.stripes {
+  background-image: linear-gradient(45deg,
+    rgba(16, 185, 129, 0.35) 25%, transparent 25%,
+    transparent 50%, rgba(16, 185, 129, 0.35) 50%,
+    rgba(16, 185, 129, 0.35) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+}
+
+/* ---------- Pipeline flow connector ---------- */
+.pipe-arrow {
+  position: relative;
+}
+.pipe-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.25rem;
+  width: 1.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.6), rgba(16, 185, 129, 0.15));
+  transform: translateY(-50%);
+}
+@media (max-width: 767px) {
+  .pipe-arrow::after { display: none; }
+}
+
+/* ---------- Custom scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0e14; }
+::-webkit-scrollbar-thumb { background: #1e2632; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #2b3441; }
+
+/* ---------- Selection ---------- */
+::selection {
+  background: rgba(16, 185, 129, 0.30);
+  color: #ecfdf5;
+}
+
+/* ---------- Nav link pill buttons ---------- */
+.nav-link {
+  background: rgba(15, 20, 28, 0.5);
+  border-color: rgba(43, 52, 65, 0.6);
+  white-space: nowrap;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.nav-link:hover {
+  color: #ffffff;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.06);
+  transform: translateY(-1px);
+}
+.nav-link .nav-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: color .2s ease;
+}
+.nav-link .nav-link-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.nav-link:hover .nav-link-icon {
+  color: #34d399;
+}
+/* Active pill (current route) */
+.nav-link.nav-active {
+  color: #051f17;
+  background: #10B981;
+  border-color: #10B981;
+  box-shadow: 0 0 16px -4px rgba(16, 185, 129, 0.7);
+}
+.nav-link.nav-active .nav-link-icon {
+  color: #051f17;
+}
+.nav-link.nav-active:hover {
+  background: #34d399;
+  border-color: #34d399;
+}
+
+/* ---------- Skill badges (uniform, glow on hover only) ---------- */
+.skill-badge {
+  border-color: rgba(43, 52, 65, 0.6);
+  background: rgba(22, 28, 38, 0.6);
+  color: #cbd5e1;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .25s ease, transform .15s ease;
+}
+.skill-badge:hover {
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 14px -4px rgba(16, 185, 129, 0.6);
+  transform: translateY(-1px);
+}
+
+/* ---------- Cloud readiness gauge ---------- */
+.gauge-ring {
+  transform: rotate(-90deg);
+}
+
+/* ---------- Scroll progress bar (top of viewport) ---------- */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #10B981, #34d399);
+  z-index: 60;
+  transition: width .1s linear;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+/* ---------- Scroll hint chevron (hero) ---------- */
+.scroll-hint-chevron {
+  animation: hintBounce 1.8s ease-in-out infinite;
+}
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); opacity: .6; }
+  50%      { transform: translateY(8px); opacity: 1; }
+}
+
+/* ---------- Quick-jump chip ---------- */
+.jump-chip {
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.jump-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- "Next route" preview card ---------- */
+.next-route-card {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.next-route-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Skills page tabs (Cloud / DevOps / System / Core) ---------- */
+.skill-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 768px) {
+  .skill-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.skill-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(43, 52, 65, 0.6);
+  background: rgba(15, 20, 28, 0.6);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: border-color .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease, transform .2s ease;
+  overflow: hidden;
+}
+.skill-tab:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+.skill-tab .skill-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(43, 52, 65, 0.7);
+  background: rgba(22, 28, 38, 0.6);
+  color: #94a3b8;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.skill-tab .skill-tab-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.skill-tab .skill-tab-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  transition: color .25s ease;
+}
+.skill-tab .skill-tab-desc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #64748b;
+}
+.skill-tab.active {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.45);
+}
+.skill-tab.active .skill-tab-icon {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+.skill-tab.active .skill-tab-label {
+  color: #34d399;
+}
+.skill-tab.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.7), transparent);
+}
+
+/* Tab pane enter animation */
+.skill-pane-wrap {
+  animation: pageEnter .35s ease both;
+}
+
+/* ---------- Home navigation hub cards ---------- */
+.nav-hub-card {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.nav-hub-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Mobile bottom tab bar ---------- */
+#mobileTabBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  display: none;
+}
+@media (max-width: 1023px) {
+  #mobileTabBar { display: flex; }
+  body { padding-bottom: 4.5rem; }
+  #toTop { bottom: 5.25rem; }
+}
+
+/* ---------- Dot navigation (desktop, right side) ---------- */
+#dotNav {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: none;
+}
+@media (min-width: 1024px) {
+  #dotNav { display: flex; }
+}
+.dot-nav-item {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: transparent;
+  transition: all .25s ease;
+  cursor: pointer;
+  position: relative;
+}
+.dot-nav-item.active {
+  background: #10B981;
+  border-color: #10B981;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+  transform: scale(1.15);
+}
+.dot-nav-label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  background: rgba(15, 20, 28, 0.95);
+  border: 1px solid rgba(43, 52, 65, 0.8);
+  padding: 3px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.dot-nav-item:hover .dot-nav-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}

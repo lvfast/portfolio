@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luu Vinh Phat — DevOps & Cloud Infrastructure Engineer</title>
+  <meta name="description" content="Portfolio of Luu Vinh Phat — DevOps & Cloud Infrastructure Engineer (Intern). Focused on AWS, CI/CD pipelines, containers, IaC, and observability." />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              900: '#070a0f', 800: '#0a0e14', 700: '#0f141c',
+              600: '#161c26', 500: '#1e2632', 400: '#2b3441', 300: '#3a4555',
+            },
+            accent: {
+              DEFAULT: '#10B981', 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0',
+              300: '#6ee7b7', 400: '#34d399', 500: '#10B981', 600: '#059669',
+              700: '#047857', 800: '#065f46', 900: '#064e3b',
+            },
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow': '0 0 0 1px rgba(16,185,129,0.18), 0 8px 40px -12px rgba(16,185,129,0.35)',
+            'glow-sm': '0 0 18px -6px rgba(16,185,129,0.45)',
+            'card': '0 10px 30px -12px rgba(0,0,0,0.6), inset 0 1px 0 0 rgba(255,255,255,0.03)',
+          },
+          keyframes: {
+            blink: { '0%,49%': { opacity: '1' }, '50%,100%': { opacity: '0' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+            pulseRing: {
+              '0%': { boxShadow: '0 0 0 0 rgba(16,185,129,0.5)' },
+              '70%': { boxShadow: '0 0 0 10px rgba(16,185,129,0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(16,185,129,0)' }
+            },
+          },
+          animation: {
+            blink: 'blink 1s step-end infinite',
+            shimmer: 'shimmer 2.5s linear infinite',
+            pulseRing: 'pulseRing 2s ease-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="relative min-h-screen bg-ink-900 text-slate-300 antialiased">
+  <!-- Ambient background -->
+  <div class="fixed inset-0 -z-10 bg-grid bg-scanline"></div>
+  <div class="glow-orb -z-10" style="width:520px;height:520px;background:#10B981;top:-120px;left:-120px;"></div>
+  <div class="glow-orb -z-10" style="width:480px;height:480px;background:#0ea5e9;bottom:-160px;right:-140px;opacity:.18;"></div>
+
+  <!-- Scroll progress bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Navbar (rendered by app.js) -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300"></header>
+
+  <!-- Dot navigation (desktop, right side) -->
+  <nav id="dotNav" class="flex-col items-center gap-3" aria-label="Section navigation"></nav>
+
+  <!-- App root (router renders pages here) -->
+  <main id="app"></main>
+
+  <!-- Mobile bottom tab bar -->
+  <nav id="mobileTabBar" class="border-t border-ink-500/60 bg-ink-800/95 backdrop-blur-xl" aria-label="Mobile navigation"></nav>
+
+  <!-- Back to top -->
+  <button id="toTop" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-xl border border-accent/40 bg-ink-700/80 text-accent backdrop-blur transition hover:bg-accent hover:text-ink-900 shadow-glow-sm">
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+
+  <!-- App logic + data -->
+  <script src="app.js"></script>
+</body>
+</html>
